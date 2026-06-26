@@ -4,6 +4,7 @@ import SectionIntro from "@/components/SectionIntro";
 import Reveal from "@/components/Reveal";
 import JournalCard from "@/components/JournalCard";
 import FeaturedProject from "@/components/projects/FeaturedProject";
+import ProjectCard from "@/components/projects/ProjectCard";
 import UpcomingSection from "@/components/UpcomingSection";
 import CTASection from "@/components/CTASection";
 import { profile } from "@/data/profile";
@@ -11,8 +12,9 @@ import { journalEntries } from "@/data/journal";
 import { projects } from "@/data/projects";
 
 export default function HomePage() {
-  const teaser         = journalEntries.slice(0, 3);
-  const featuredProject = projects.find((p) => p.featured) ?? projects[0];
+  const teaser           = journalEntries.slice(0, 3);
+  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+  const [primary, ...rest] = featuredProjects;
 
   return (
     <>
@@ -53,7 +55,7 @@ export default function HomePage() {
       </div>
 
       {/* ── 02 — Proyectos ───────────────────────────────── */}
-      {featuredProject && (
+      {primary && (
         <section className="shell py-24">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <SectionIntro
@@ -71,7 +73,17 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <FeaturedProject project={featuredProject} />
+          {/* Proyecto principal — card grande */}
+          <FeaturedProject project={primary} />
+
+          {/* Proyectos adicionales destacados — grid */}
+          {rest.length > 0 && (
+            <div className={`mt-5 grid gap-5 ${rest.length === 1 ? "sm:grid-cols-1 max-w-xl" : "sm:grid-cols-2"}`}>
+              {rest.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          )}
         </section>
       )}
 
