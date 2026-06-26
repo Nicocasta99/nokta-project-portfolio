@@ -1,0 +1,4 @@
+Coloca aquí los recursos de marca NOKTA.
+
+- og.jpg  -> imagen 1200x630 px para previews al compartir en redes (Open Graph).
+             Está referenciada en src/app/layout.tsx (metadata.openGraph.images).

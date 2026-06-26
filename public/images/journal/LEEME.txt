@@ -1,0 +1,7 @@
+Coloca aquí las imágenes del Journal.
+
+Cuando tengas una foto real para una entrada:
+1. Sube el archivo a esta carpeta, p. ej. mi-foto.jpg
+2. En src/data/journal.ts cambia  image: null  por  image: "/images/journal/mi-foto.jpg"
+
+Tamaño recomendado: 1200x900 px (relación 4:3) o mayor.

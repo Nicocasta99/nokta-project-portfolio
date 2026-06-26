@@ -1,0 +1,3 @@
+Carpeta reservada para fondos o texturas si decides añadir imágenes
+de respaldo al fondo animado. Por ahora el fondo se genera por código
+en src/components/AnimatedBackground.tsx (no requiere imágenes).

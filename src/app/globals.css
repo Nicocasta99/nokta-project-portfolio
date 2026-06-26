@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Variables de marca NOKTA ──────────────────────────────────────────
+   Para cambiar colores globalmente sin tocar Tailwind, edita estas vars.
+   Se usan en CSS plano cuando theme() no aplica. */
+:root {
+  --shell: 1240px;
+
+  /* Paleta oficial */
+  --nokta-black:    #0D0D0D;
+  --nokta-carbon:   #1F1F1F;
+  --nokta-aqua:     #0E6B76;
+  --nokta-aqua-glow:#1EB3C3;
+  --nokta-orange:   #FF4D2D;
+  --nokta-offwhite: #F4F1EC;
+  --nokta-gray:     #8C8C8C;
+
+  /* Tipografías */
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body:    "Manrope", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  border-color: theme("colors.steel");
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: theme("colors.noir");
+  color: theme("colors.bone");
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Selección con tinte aqua NOKTA */
+::selection {
+  background-color: rgba(14, 107, 118, 0.4);
+  color: theme("colors.bone");
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: theme("colors.noir"); }
+::-webkit-scrollbar-thumb {
+  background: theme("colors.steel");
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: theme("colors.petrol.deep"); }
+
+@layer components {
+  /* Contenedor central */
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .shell { padding-inline: 2.5rem; }
+  }
+
+  /* Etiqueta de coordenada mono — acento aqua NOKTA */
+  .eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: theme("colors.petrol.glow");
+  }
+
+  /* Línea de medición decorativa */
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      theme("colors.steel"),
+      transparent
+    );
+  }
+
+  /* Tarjeta base — fondo carbón NOKTA */
+  .panel {
+    background: linear-gradient(
+      160deg,
+      rgba(31, 31, 31, 0.92),
+      rgba(17, 17, 17, 0.92)
+    );
+    border: 1px solid theme("colors.steel");
+    border-radius: 1rem;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Gradiente de título: bone → aqua */
+  .text-gradient {
+    background: linear-gradient(
+      125deg,
+      theme("colors.bone") 0%,
+      theme("colors.petrol.glow") 50%,
+      theme("colors.petrol.DEFAULT") 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Gradiente de énfasis naranja — para h1 / highlights */
+  .text-gradient-fire {
+    background: linear-gradient(
+      125deg,
+      theme("colors.bone") 0%,
+      theme("colors.amber") 60%,
+      #CC2800 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Glow de acento aqua para bordes */
+  .border-glow-aqua {
+    box-shadow: 0 0 0 1px theme("colors.petrol.DEFAULT"),
+                0 0 18px 2px rgba(14, 107, 118, 0.25);
+  }
+
+  /* Botón primario NOKTA */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: theme("colors.bone");
+    color: theme("colors.noir");
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(244, 241, 236, 0.15);
+  }
+
+  /* Botón secundario NOKTA — borde acento */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid theme("colors.steel");
+    color: theme("colors.bone");
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn-secondary:hover {
+    border-color: theme("colors.petrol.DEFAULT");
+    background-color: rgba(14, 107, 118, 0.12);
+  }
+}
+
+/* Respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
