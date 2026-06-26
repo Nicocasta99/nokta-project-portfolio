@@ -216,6 +216,135 @@ export const projects: Project[] = [
       "/images/projects/training-reminders-automation-cover.png",
     ],
   },
+
+  // ── Proyecto 4: Clasificación suelo urbano recreativo — Maestría ─────────
+  {
+    id: "urban-recreational-land-classification",
+    slug: "clasificacion-suelo-urbano-recreativo-deep-learning",
+    title: "Clasificación de suelo urbano recreativo con Deep Learning",
+    category: "Data Science",
+    year: 2024,
+    status: "Proyecto aplicado de maestría",
+    featured: true,
+    confidentiality: "Proyecto académico",
+    shortDescription:
+      "Modelo de deep learning basado en redes neuronales convolucionales para clasificar, identificar y contar espacios públicos recreativos en imágenes satelitales urbanas.",
+    description:
+      "Proyecto aplicado de ciencia de datos orientado a la clasificación automática de espacios recreativos urbanos, como parques y canchas deportivas, mediante redes neuronales convolucionales aplicadas a imágenes satelitales.",
+    context:
+      "El rápido crecimiento urbano ha generado una mayor presión sobre los espacios públicos destinados a áreas verdes, parques y recreación. Sin embargo, muchas ciudades no cuentan con información precisa, actualizada y territorialmente detallada sobre la ubicación y extensión de estos espacios. Esta falta de información limita la capacidad de planificar, medir déficits urbanos y diseñar políticas públicas orientadas a mejorar la calidad de vida en entornos urbanos.",
+    problem:
+      "Los métodos tradicionales de clasificación de imágenes satelitales, como Random Forest, SVM o enfoques basados en índices de vegetación, presentan limitaciones para identificar de manera precisa objetos urbanos complejos como parques, canchas deportivas y espacios recreativos. El reto era construir un modelo capaz de clasificar, identificar y contar estos espacios a partir de imágenes satelitales, mejorando la precisión frente a métodos convencionales y facilitando su aplicación en contextos reales de planificación urbana.",
+    solution:
+      "Se implementó un modelo de clasificación de imágenes basado en Redes Neuronales Convolucionales (CNN) para detectar y clasificar espacios públicos recreativos en suelo urbano. El proyecto incluyó el uso de múltiples bases de datos de imágenes satelitales, entrenamiento de arquitecturas de deep learning, comparación con modelos tradicionales de machine learning y pruebas de conteo de áreas recreativas mediante división de imágenes en secciones.",
+    process:
+      "El desarrollo inició con la definición del problema de planificación urbana y la revisión de antecedentes sobre clasificación automática de imágenes satelitales. Luego se recopilaron y organizaron diferentes conjuntos de datos, incluyendo WHU-RS19, UCMerced LandUse, PatternNET, Optimal_31, MLRSNet, una base de datos mixta y una base propia con imágenes satelitales recortadas en QGIS. Posteriormente, se entrenaron y evaluaron arquitecturas de redes neuronales convolucionales para clasificar espacios recreativos. También se compararon los resultados con modelos tradicionales de machine learning como Random Forest, SVM y KNN. Finalmente, se probó el modelo en un entorno práctico, incluyendo una interfaz web para cargar imágenes, dividirlas y obtener resultados de clasificación y conteo.",
+    impact:
+      "El proyecto permitió construir una solución aplicada que combina visión por computadora, deep learning y análisis geoespacial para apoyar la identificación de espacios recreativos urbanos. Esta aproximación puede servir como base para generar inventarios más actualizados de parques y canchas deportivas, apoyar procesos de planificación urbana y facilitar futuras herramientas de monitoreo territorial mediante imágenes satelitales.",
+    tools: [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "Scikit-learn",
+      "QGIS",
+      "Flask",
+      "CNN",
+      "Deep Learning",
+      "Computer Vision",
+      "Remote Sensing",
+      "Machine Learning",
+      "Image Classification",
+    ],
+    metrics: [
+      { label: "Área",     value: "Planeación urbana / Visión por computadora" },
+      { label: "Tipo",     value: "Proyecto aplicado de maestría" },
+      { label: "Enfoque",  value: "Clasificación de imágenes satelitales" },
+      { label: "Estado",   value: "Finalizado" },
+    ],
+    visualHighlights: [
+      "Clasificación de espacios recreativos urbanos",
+      "Redes neuronales convolucionales",
+      "Imágenes satelitales",
+      "Comparación con modelos tradicionales",
+      "Conteo de espacios recreativos",
+      "Base de datos propia",
+      "Pruebas con imágenes urbanas reales",
+      "Interfaz web para análisis de imágenes",
+    ],
+    cover:  "/images/projects/urban-recreational-classification-cover.png",
+    images: [
+      "/images/projects/urban-recreational-classification-cover.png",
+      "/images/projects/urban-recreational-classification-01.png",
+    ],
+  },
+
+  // ── Proyecto 5: Microservicio predicción ROP — Pregrado ──────────────────
+  {
+    id: "rop-prediction-microservice",
+    slug: "microservicio-prediccion-rop",
+    title: "Microservicio para predicción de ROP en formación rocosa",
+    category: "Ingeniería",
+    year: 2021,
+    status: "Trabajo de grado de pregrado",
+    featured: true,
+    confidentiality: "Información técnica anonimizada",
+    shortDescription:
+      "Microservicio de analítica predictiva para estimar la tasa de penetración (ROP) en una formación rocosa dura y abrasiva usando modelos de machine learning.",
+    description:
+      "Proyecto de ingeniería de petróleos orientado a predecir la tasa de penetración (ROP) en una formación rocosa específica mediante análisis exploratorio, modelamiento predictivo y despliegue de un microservicio web.",
+    context:
+      "Durante la perforación de pozos petroleros, la tasa de penetración (ROP) es una variable crítica para optimizar rendimiento, reducir tiempos operacionales y disminuir costos. En formaciones duras y abrasivas, la predicción de la ROP se vuelve más compleja debido al comportamiento no lineal de los parámetros de perforación, el desgaste de la broca y las condiciones propias de la formación. Muchos modelos tradicionales consideran un número limitado de variables, lo que puede reducir su efectividad en ambientes de perforación complejos.",
+    problem:
+      "El reto consistía en analizar datos reales de perforación provenientes de una formación rocosa específica y construir un modelo predictivo capaz de estimar la ROP con mayor precisión. La solución debía ir más allá del análisis teórico, integrando limpieza de datos, análisis estadístico, modelamiento de machine learning, evaluación de desempeño y despliegue en una aplicación web accesible para usuarios técnicos.",
+    solution:
+      "Se desarrolló un microservicio web para la predicción de ROP usando modelos de machine learning supervisado. El proyecto incluyó análisis exploratorio de datos, tratamiento de valores atípicos, análisis de correlación, preparación del dataset, comparación de modelos predictivos y selección del modelo con mejor desempeño para su despliegue. La aplicación permitió ingresar parámetros de perforación y obtener una predicción de ROP para la formación objeto de estudio.",
+    process:
+      "La metodología siguió un enfoque tipo CRISP-DM. Primero se realizó el entendimiento del negocio y del problema de perforación. Luego se depuraron datos de cuatro pozos, filtrando la información para conservar los registros correspondientes a la formación de interés y al tiempo efectivo de perforación. Después se ejecutó un análisis exploratorio y descriptivo, incluyendo histogramas, boxplots, tratamiento de outliers y análisis de correlación de Pearson y Spearman. Posteriormente se desarrolló el análisis predictivo, evaluando modelos como KNN, LightGBM y XGBoost. Se ajustaron hiperparámetros, se compararon métricas como R², MAE y RMSE, y finalmente se desplegó un microservicio con Streamlit, GitHub y Heroku.",
+    impact:
+      "El proyecto integró ingeniería de petróleos, analítica predictiva y desarrollo de software en una solución end-to-end. Permitió transformar datos operacionales de perforación en una herramienta predictiva accesible, orientada a apoyar decisiones técnicas en formaciones duras y abrasivas. Además, demostró el potencial de aplicar machine learning en operaciones de perforación para estimar variables clave, mejorar el entendimiento del proceso y facilitar futuras optimizaciones operacionales.",
+    tools: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn",
+      "Scikit-learn",
+      "PyCaret",
+      "Optuna",
+      "Plotly",
+      "Joblib",
+      "Streamlit",
+      "GitHub",
+      "Heroku",
+      "KNN",
+      "LightGBM",
+      "XGBoost",
+      "Machine Learning",
+      "Petroleum Engineering",
+    ],
+    metrics: [
+      { label: "Área",              value: "Ingeniería de petróleos / Analítica predictiva" },
+      { label: "Tipo",              value: "Trabajo de grado de pregrado" },
+      { label: "Variable objetivo", value: "ROP" },
+      { label: "Estado",            value: "Finalizado" },
+    ],
+    visualHighlights: [
+      "Predicción de ROP",
+      "Formación dura y abrasiva",
+      "Análisis exploratorio de datos de perforación",
+      "Modelos supervisados de machine learning",
+      "Comparación entre KNN, LightGBM y XGBoost",
+      "Evaluación con R², MAE y RMSE",
+      "Aplicación web con Streamlit",
+      "Deployment en Heroku",
+    ],
+    cover:  "/images/projects/rop-prediction-microservice-cover.png",
+    images: [
+      "/images/projects/rop-prediction-microservice-cover.png",
+      "/images/projects/rop-prediction-microservice-01.png",
+    ],
+  },
 ];
 
 /**

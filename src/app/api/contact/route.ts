@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
+export const dynamic = "force-dynamic";
+
 const OWNER_EMAIL = "nicolas.castacardona@gmail.com";
 
 export async function POST(request: Request) {
@@ -52,7 +54,10 @@ export async function POST(request: Request) {
       `,
     });
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json(
+      { success: true },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (err) {
     console.error("[contact] error:", err);
     return NextResponse.json(
