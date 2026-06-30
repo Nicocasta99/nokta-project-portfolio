@@ -44,7 +44,10 @@ export default async function ProjectDetailPage({
       <ProjectDetailHero project={project} />
       <ProjectMetrics metrics={project.metrics} />
       <ProjectCaseStudy project={project} />
-      <ProjectGallery images={project.images} title={project.title} />
+      <ProjectGallery
+        images={project.images.filter((img) => img !== project.cover)}
+        title={project.title}
+      />
       <CTASection
         eyebrow="¿Tienes un proyecto similar?"
         title="Construyamos algo que valga la pena mostrar."
