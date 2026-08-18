@@ -21,6 +21,7 @@
  */
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 type FormState = { name: string; email: string; subject: string; message: string };
 type Status    = "idle" | "sending" | "success" | "error";
@@ -28,20 +29,21 @@ type Status    = "idle" | "sending" | "success" | "error";
 const EMPTY: FormState = { name: "", email: "", subject: "", message: "" };
 
 export default function ContactForm() {
+  const t = useTranslations("contact.form");
   const [form,   setForm]   = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Partial<FormState>>({});
   const [status, setStatus] = useState<Status>("idle");
 
   function validate(values: FormState): Partial<FormState> {
     const next: Partial<FormState> = {};
-    if (!values.name.trim())    next.name    = "Escribe tu nombre.";
-    if (!values.email.trim())   next.email   = "Escribe tu correo.";
+    if (!values.name.trim())    next.name    = t("errors.name");
+    if (!values.email.trim())   next.email   = t("errors.email");
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
-      next.email = "El correo no parece válido.";
-    if (!values.subject.trim()) next.subject = "Añade un asunto.";
-    if (!values.message.trim()) next.message = "Cuéntame en qué puedo ayudarte.";
+      next.email = t("errors.emailInvalid");
+    if (!values.subject.trim()) next.subject = t("errors.subject");
+    if (!values.message.trim()) next.message = t("errors.message");
     else if (values.message.trim().length < 10)
-      next.message = "El mensaje es muy corto.";
+      next.message = t("errors.messageShort");
     return next;
   }
 
@@ -72,9 +74,9 @@ export default function ContactForm() {
   }
 
   const fields: Array<{ key: keyof FormState; label: string; type?: string; full?: boolean }> = [
-    { key: "name",    label: "Nombre" },
-    { key: "email",   label: "Correo", type: "email" },
-    { key: "subject", label: "Asunto", full: true },
+    { key: "name",    label: t("name") },
+    { key: "email",   label: t("email"), type: "email" },
+    { key: "subject", label: t("subject"), full: true },
   ];
 
   /* Clases base para inputs y textarea */
@@ -123,7 +125,7 @@ export default function ContactForm() {
           htmlFor="message"
           className="font-mono text-[11px] uppercase tracking-wider text-mist"
         >
-          Mensaje
+          {t("message")}
         </label>
         <textarea
           id="message"
@@ -149,7 +151,7 @@ export default function ContactForm() {
           disabled={status === "sending"}
           className="group relative overflow-hidden rounded-full bg-amber px-7 py-3 text-sm font-semibold text-[#0D0D0D] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_24px_rgba(255,77,45,0.35)] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {status === "sending" ? "Enviando…" : "Enviar mensaje"}
+          {status === "sending" ? t("sending") : t("send")}
           <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
             →
           </span>
@@ -162,11 +164,11 @@ export default function ContactForm() {
             animate={{ opacity: 1, x: 0 }}
             className="text-sm text-petrol-glow"
           >
-            ¡Gracias por escribir! Me pondré en contacto lo antes posible.
+            {t("success")}
           </motion.p>
         )}
         {status === "error" && (
-          <p className="text-sm text-amber/90">Algo falló. Inténtalo de nuevo.</p>
+          <p className="text-sm text-amber/90">{t("error")}</p>
         )}
       </div>
     </form>

@@ -2,21 +2,26 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
 import { stagger, fadeUp, cn } from "@/lib/motion";
-import type { Project, ProjectFilter } from "@/data/projects";
-import { projectCategories } from "@/data/projects";
+import type { Project } from "@/data";
+import { getData } from "@/data";
+import type { Locale } from "@/i18n/routing";
 import ProjectCard from "./ProjectCard";
 
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
-  const [active, setActive] = useState<ProjectFilter>("Todos");
+  const t = useTranslations("projects");
+  const { projectCategories } = getData(useLocale() as Locale);
+  const allLabel = projectCategories[0];
+  const [active, setActive] = useState<string>(allLabel);
 
   const filtered =
-    active === "Todos"
+    active === allLabel
       ? projects
       : projects.filter((p) => p.category === active);
 
   const countFor = (cat: string) =>
-    cat === "Todos"
+    cat === allLabel
       ? projects.length
       : projects.filter((p) => p.category === cat).length;
 
@@ -63,10 +68,10 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
               className="col-span-full rounded-2xl border border-steel/40 py-20 text-center"
             >
               <p className="font-mono text-sm text-slate">
-                No hay proyectos en esta categoría todavía.
+                {t("emptyCategory")}
               </p>
               <p className="mt-2 font-mono text-[10px] text-slate/50">
-                En construcción · próximamente
+                {t("emptyCategorySub")}
               </p>
             </motion.div>
           )}

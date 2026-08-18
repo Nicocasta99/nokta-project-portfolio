@@ -1,30 +1,20 @@
 /**
  * NAVEGACIÓN.
- * "primary" son los enlaces visibles en el navbar.
- * "upcoming" son secciones preparadas pero todavía no desarrolladas.
- * Cuando las construyas, agrega el item a primaryNav y crea su carpeta en /src/app/<href>.
+ * "key" referencia la traducción en messages/{locale}.json bajo "nav.<key>".
+ * "href" es la ruta sin locale (next-intl la resuelve según el idioma activo).
  */
 
 export type NavItem = {
-  label: string;
+  key: "home" | "about" | "projects" | "journal" | "services" | "lab" | "contact";
   href: string;
-  enabled: boolean;
-  upcoming?: boolean;
 };
 
 export const primaryNav: NavItem[] = [
-  { label: "Inicio",     href: "/",          enabled: true },
-  { label: "Sobre mí",  href: "/sobre-mi",  enabled: true },
-  { label: "Proyectos", href: "/proyectos", enabled: true },
-  { label: "Journal",   href: "/journal",   enabled: true },
-  { label: "Servicios", href: "/servicios", enabled: true },
-  { label: "Contacto",  href: "/contacto",  enabled: true },
-];
-
-/**
- * Secciones futuras. La arquitectura está lista para añadirlas:
- * solo crea /src/app/energy-ai-lab/page.tsx y mueve el item a primaryNav.
- */
-export const upcomingNav: NavItem[] = [
-  { label: "Energy AI Lab", href: "/energy-ai-lab", enabled: false, upcoming: true },
+  { key: "home", href: "/" },
+  { key: "about", href: "/sobre-mi" },
+  { key: "projects", href: "/proyectos" },
+  { key: "journal", href: "/journal" },
+  { key: "services", href: "/servicios" },
+  { key: "lab", href: "/nokta-lab" },
+  { key: "contact", href: "/contacto" },
 ];

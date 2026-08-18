@@ -4,12 +4,14 @@
  * ServiceCard — Servicio NOKTA Studio.
  * Carbón oscuro, borde aqua al hover, acento naranja sutil, editorial técnico.
  */
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
-import type { Service } from "@/data/services";
+import { useTranslations } from "next-intl";
+import type { Service } from "@/data";
 import { fadeUp } from "@/lib/motion";
 
 export default function ServiceCard({ service }: { service: Service }) {
+  const t = useTranslations("services");
   return (
     <motion.article
       variants={fadeUp}
@@ -36,7 +38,7 @@ export default function ServiceCard({ service }: { service: Service }) {
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-petrol-glow">
-              Beneficios
+              {t("benefitsLabel")}
             </p>
             <ul className="mt-2.5 space-y-2">
               {service.benefits.map((b) => (
@@ -49,7 +51,7 @@ export default function ServiceCard({ service }: { service: Service }) {
           </div>
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-amber/80">
-              Entregables
+              {t("deliverablesLabel")}
             </p>
             <ul className="mt-2.5 space-y-2">
               {service.deliverables.map((d) => (

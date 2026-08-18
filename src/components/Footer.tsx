@@ -2,12 +2,18 @@
  * Footer — NOKTA Project.
  * Símbolo de tentáculos como detalle de marca + paleta NOKTA.
  */
-import Link from "next/link";
 import Image from "next/image";
-import { profile } from "@/data/profile";
-import { primaryNav, upcomingNav } from "@/data/navigation";
+import { getTranslations, getLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { getData } from "@/data";
+import type { Locale } from "@/i18n/routing";
+import { primaryNav } from "@/data/navigation";
 
-export default function Footer() {
+export default async function Footer() {
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations("footer");
+  const tNav = await getTranslations("nav");
+  const { profile } = getData(locale);
   const year = new Date().getFullYear();
 
   return (
@@ -35,13 +41,15 @@ export default function Footer() {
           </div>
 
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">
-            by {profile.owner}. {profile.role}, profesional de datos y
-            constructor de soluciones digitales. {profile.location}.
+            by {profile.owner} — {t("role")}. {profile.location}.
+          </p>
+          <p className="mt-1 max-w-sm text-sm leading-relaxed text-mist/80">
+            {t("description")}
           </p>
 
           {/* Slogan micro */}
           <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.3em] text-petrol/60">
-            Presencia · Profundidad · Precisión
+            {t("slogan")}
           </p>
 
           {/* Acento naranja como línea de firma */}
@@ -50,7 +58,7 @@ export default function Footer() {
 
         {/* ── Navegación ────────────────────────────────────── */}
         <nav>
-          <p className="eyebrow">Navegación</p>
+          <p className="eyebrow">{t("navLabel")}</p>
           <ul className="mt-5 space-y-3">
             {primaryNav.map((item) => (
               <li key={item.href}>
@@ -58,14 +66,8 @@ export default function Footer() {
                   href={item.href}
                   className="text-sm text-mist transition-colors hover:text-bone hover:text-petrol-glow"
                 >
-                  {item.label}
+                  {tNav(item.key)}
                 </Link>
-              </li>
-            ))}
-            {upcomingNav.map((item) => (
-              <li key={item.href} className="flex items-center gap-2 text-sm text-slate/60">
-                <span>{item.label}</span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-petrol/40">· pronto</span>
               </li>
             ))}
           </ul>
@@ -73,7 +75,7 @@ export default function Footer() {
 
         {/* ── Conecta ───────────────────────────────────────── */}
         <div>
-          <p className="eyebrow">Conecta</p>
+          <p className="eyebrow">{t("connectLabel")}</p>
           <ul className="mt-5 space-y-3">
             {profile.links.map((link) => (
               <li key={link.label}>
@@ -100,7 +102,7 @@ export default function Footer() {
           © {year} NOKTA Project · {profile.fullName}
         </span>
         <span className="font-mono text-[10px] tracking-widest text-slate/50">
-          Diseñado y construido con Next.js
+          {t("builtWith")}
         </span>
       </div>
     </footer>

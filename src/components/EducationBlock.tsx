@@ -6,15 +6,20 @@
  * Datos: education.ts
  */
 import { motion } from "framer-motion";
-import { education, certifications, achievements } from "@/data/education";
+import { useLocale, useTranslations } from "next-intl";
+import { getData } from "@/data";
+import type { Locale } from "@/i18n/routing";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
 export default function EducationBlock() {
+  const t = useTranslations("about");
+  const { education, certifications, achievements } = getData(useLocale() as Locale);
+
   return (
     <div className="grid gap-10 lg:grid-cols-2">
       {/* Educación formal */}
       <div className="space-y-6">
-        <p className="eyebrow">Formación</p>
+        <p className="eyebrow">{t("formationLabel")}</p>
         {education.map((ed, i) => (
           <motion.article
             key={ed.id}
@@ -34,7 +39,7 @@ export default function EducationBlock() {
             <p className="mt-1 text-sm text-petrol-glow">{ed.institution}</p>
             {ed.project && (
               <p className="mt-3 text-sm italic leading-relaxed text-mist">
-                Proyecto: {ed.project}
+                {t("projectLabel")}: {ed.project}
               </p>
             )}
             <ul className="mt-3 space-y-1.5">
@@ -52,7 +57,7 @@ export default function EducationBlock() {
       {/* Certificaciones y logros */}
       <div className="space-y-10">
         <div className="space-y-4">
-          <p className="eyebrow">Certificaciones</p>
+          <p className="eyebrow">{t("certificationsLabel")}</p>
           {certifications.map((c, i) => (
             <motion.div
               key={c.title}
@@ -74,7 +79,7 @@ export default function EducationBlock() {
         </div>
 
         <div className="space-y-4">
-          <p className="eyebrow">Reconocimientos</p>
+          <p className="eyebrow">{t("achievementsLabel")}</p>
           {achievements.map((a, i) => (
             <motion.div
               key={a.title}

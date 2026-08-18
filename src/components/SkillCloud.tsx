@@ -6,10 +6,15 @@
  * destacadas. Datos: skills.ts
  */
 import { motion } from "framer-motion";
-import { skillGroups, toolbelt } from "@/data/skills";
+import { useLocale, useTranslations } from "next-intl";
+import { getData } from "@/data";
+import type { Locale } from "@/i18n/routing";
 import { fadeUp, stagger, viewportOnce } from "@/lib/motion";
 
 export default function SkillCloud() {
+  const t = useTranslations("about");
+  const { skillGroups, toolbelt } = getData(useLocale() as Locale);
+
   return (
     <div className="space-y-12">
       {/* Grupos de habilidades */}
@@ -48,7 +53,7 @@ export default function SkillCloud() {
 
       {/* Nube de herramientas */}
       <div>
-        <p className="eyebrow mb-4">Herramientas</p>
+        <p className="eyebrow mb-4">{t("toolsLabel")}</p>
         <div className="flex flex-wrap gap-2.5">
           {toolbelt.map((tool, i) => (
             <motion.span

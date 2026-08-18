@@ -1,16 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { Project } from "@/data/projects";
+import { useTranslations } from "next-intl";
+import type { Project } from "@/data";
 import { fadeUp, viewportOnce, cn } from "@/lib/motion";
 
 /* Secciones narrativas del caso de estudio */
 const SECTIONS = [
-  { key: "context",  label: "Contexto",  number: "01", accent: false },
-  { key: "problem",  label: "Problema",  number: "02", accent: false },
-  { key: "solution", label: "Solución",  number: "03", accent: false },
-  { key: "process",  label: "Proceso",   number: "04", accent: false },
-  { key: "impact",   label: "Impacto",   number: "05", accent: true  },
+  { key: "context",  number: "01", accent: false },
+  { key: "problem",  number: "02", accent: false },
+  { key: "solution", number: "03", accent: false },
+  { key: "process",  number: "04", accent: false },
+  { key: "impact",   number: "05", accent: true  },
 ] as const;
 
 type SectionKey = (typeof SECTIONS)[number]["key"];
@@ -65,6 +66,7 @@ function CaseSection({
 }
 
 export default function ProjectCaseStudy({ project }: { project: Project }) {
+  const t = useTranslations("projects");
   return (
     <article className="shell py-12">
       <div className="mx-auto max-w-4xl">
@@ -75,7 +77,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
             <div key={s.key} className={i > 0 ? "pt-12" : ""}>
               <CaseSection
                 number={s.number}
-                label={s.label}
+                label={t(`sections.${s.key}`)}
                 text={getSectionText(project, s.key)}
                 accent={s.accent}
               />
@@ -94,7 +96,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
           <div className="mb-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-steel/40" />
             <span className="font-mono text-[10px] uppercase tracking-widest text-petrol-glow">
-              Herramientas utilizadas
+              {t("toolsUsed")}
             </span>
             <span className="h-px flex-1 bg-steel/40" />
           </div>
@@ -121,7 +123,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
           <div className="mb-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-steel/40" />
             <span className="font-mono text-[10px] uppercase tracking-widest text-amber/70">
-              Aspectos visuales destacados
+              {t("visualHighlightsLabel")}
             </span>
             <span className="h-px flex-1 bg-steel/40" />
           </div>
@@ -145,8 +147,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
             className="mt-5 rounded-xl border border-steel/30 px-6 py-4 text-center"
           >
             <p className="font-mono text-[11px] leading-relaxed text-slate/60">
-              🔒 {project.confidentiality} — Este caso documenta el enfoque metodológico y los resultados
-              de forma anonimizada, respetando acuerdos de confidencialidad.
+              🔒 {project.confidentiality} — {t("confidentialityNote")}
             </p>
           </motion.div>
         )}

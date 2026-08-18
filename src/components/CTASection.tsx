@@ -5,7 +5,7 @@
  * Bloque de cierre elegante con llamada a la acción. Reutilizable:
  * acepta título, texto y los botones por props (con valores por defecto).
  */
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 

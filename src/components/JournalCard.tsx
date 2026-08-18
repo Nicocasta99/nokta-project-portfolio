@@ -3,17 +3,24 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import type { JournalEntry } from "@/data/journal";
+import { useTranslations } from "next-intl";
+import type { JournalEntry } from "@/data";
 import { fadeUp, cn } from "@/lib/motion";
 
 const categoryTint: Record<string, string> = {
   Lifestyle:     "from-petrol-deep/35 to-noir",
   Música:        "from-[#0A2820]/50 to-noir",
+  Music:         "from-[#0A2820]/50 to-noir",
   Fotografía:    "from-petrol/15 to-noir",
+  Photography:   "from-petrol/15 to-noir",
   Viajes:        "from-petrol-deep/25 to-[#0A2820]/30",
+  Travel:        "from-petrol-deep/25 to-[#0A2820]/30",
   Entrenamiento: "from-[#FF4D2D]/8 to-noir",
+  Training:      "from-[#FF4D2D]/8 to-noir",
   Reflexiones:   "from-steel/35 to-noir",
+  Reflections:   "from-steel/35 to-noir",
   Experiencias:  "from-[#164D44]/20 to-noir",
+  Experiences:   "from-[#164D44]/20 to-noir",
 };
 
 export default function JournalCard({
@@ -23,6 +30,7 @@ export default function JournalCard({
   entry: JournalEntry;
   className?: string;
 }) {
+  const t = useTranslations("journal");
   const [lightbox, setLightbox] = useState(false);
   const tint = categoryTint[entry.category] ?? "from-steel/35 to-noir";
 
@@ -58,7 +66,7 @@ export default function JournalCard({
               {/* Hint de zoom — aparece al hacer hover */}
               <div className="pointer-events-none absolute inset-0 flex items-end justify-end p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <span className="rounded-full bg-[#0D0D0D]/70 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-bone/80 backdrop-blur">
-                  Abrir ↗
+                  {t("openImage")}
                 </span>
               </div>
             </>
@@ -66,7 +74,7 @@ export default function JournalCard({
             <div className={cn("h-full w-full bg-gradient-to-br", tint)}>
               <div className="flex h-full items-center justify-center">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-bone/25">
-                  Imagen pendiente
+                  {t("imagePending")}
                 </span>
               </div>
             </div>
@@ -137,7 +145,7 @@ export default function JournalCard({
                   onClick={() => setLightbox(false)}
                   className="rounded-full border border-steel/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-mist transition-colors hover:border-amber/50 hover:text-bone"
                 >
-                  Cerrar ✕
+                  {t("close")}
                 </button>
               </figcaption>
             </motion.figure>

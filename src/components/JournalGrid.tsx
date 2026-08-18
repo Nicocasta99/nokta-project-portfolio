@@ -6,22 +6,25 @@
  */
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
 import JournalCard from "@/components/JournalCard";
-import { journalEntries, journalCategories } from "@/data/journal";
+import { getData } from "@/data";
+import type { Locale } from "@/i18n/routing";
 import { stagger } from "@/lib/motion";
 import { cn } from "@/lib/motion";
 
-type Filter = "Todas" | (typeof journalCategories)[number];
-
 export default function JournalGrid() {
-  const [filter, setFilter] = useState<Filter>("Todas");
+  const t = useTranslations("journal");
+  const { journalEntries, journalCategories } = getData(useLocale() as Locale);
+  const allLabel = t("filterAll");
+  const [filter, setFilter] = useState<string>(allLabel);
 
   const filtered = useMemo(() => {
-    if (filter === "Todas") return journalEntries;
+    if (filter === allLabel) return journalEntries;
     return journalEntries.filter((e) => e.category === filter);
-  }, [filter]);
+  }, [filter, allLabel, journalEntries]);
 
-  const filters: Filter[] = ["Todas", ...journalCategories];
+  const filters: string[] = [allLabel, ...journalCategories];
 
   return (
     <div>
@@ -59,7 +62,7 @@ export default function JournalGrid() {
 
       {filtered.length === 0 && (
         <p className="mt-10 text-center text-sm text-mist">
-          Aún no hay entradas en esta categoría. Añádelas en /src/data/journal.ts
+          {t("emptyCategory")}
         </p>
       )}
     </div>

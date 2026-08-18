@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
-import type { Project } from "@/data/projects";
+import { useTranslations } from "next-intl";
+import type { Project } from "@/data";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
 export default function FeaturedProject({ project }: { project: Project }) {
+  const t = useTranslations("projects");
   return (
     <motion.div
       variants={fadeUp}
@@ -22,11 +24,16 @@ export default function FeaturedProject({ project }: { project: Project }) {
           {/* Badges */}
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="rounded-full border border-amber/40 bg-amber/10 px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber">
-              Proyecto destacado
+              {t("featuredLabel")}
             </span>
             <span className="rounded-full border border-petrol/35 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-petrol-glow">
               {project.category}
             </span>
+            {project.domainTag && (
+              <span className="rounded-full border border-steel/50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-mist/70">
+                {project.domainTag}
+              </span>
+            )}
             <span className="font-mono text-[10px] text-slate">{project.year}</span>
           </div>
 
@@ -58,7 +65,7 @@ export default function FeaturedProject({ project }: { project: Project }) {
               href={`/proyectos/${project.slug}`}
               className="group/cta relative overflow-hidden rounded-full bg-amber px-7 py-3 text-sm font-semibold text-[#0D0D0D] transition-transform hover:-translate-y-0.5 hover:shadow-[0_6px_24px_rgba(255,77,45,0.4)]"
             >
-              Ver caso de estudio
+              {t("viewCaseStudy")}
               <span className="ml-2 inline-block transition-transform group-hover/cta:translate-x-1">→</span>
             </Link>
             {project.confidentiality && (

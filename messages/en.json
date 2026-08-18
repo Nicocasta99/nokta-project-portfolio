@@ -1,0 +1,286 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "journal": "Journal",
+    "services": "Services",
+    "lab": "NOKTA Lab",
+    "contact": "Contact",
+    "connect": "Let's talk",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "DATA · BI · AI · AUTOMATION",
+    "roleLine": "Data Scientist · Business Intelligence · Data Products",
+    "description": "I turn scattered data and complex processes into models, dashboards and data products that help people make better decisions.",
+    "subtext": "M.Sc. in Data Science with an engineering background, building Machine Learning, Business Intelligence, automation and applied analytics solutions.",
+    "ctaPrimary": "View projects",
+    "ctaSecondary": "See my profile",
+    "ctaTertiary": "Contact",
+    "slogan": "Presence · Depth · Precision",
+    "scroll": "Scroll",
+    "capabilitiesLabel": "// Technical capabilities",
+    "toolsLabel": "+ Tools"
+  },
+  "metrics": {
+    "eyebrow": "// Impact",
+    "records": { "value": "12M+", "label": "records processed" },
+    "people": { "value": "58K+", "label": "people monitored through BI" },
+    "reduction": { "value": "70%", "label": "reduction in data consolidation time" },
+    "automation": { "value": "5h → 40min", "label": "critical process automated" }
+  },
+  "homePillars": {
+    "eyebrow": "// 01 — Focus",
+    "title": "Four ways to turn data into decisions.",
+    "viewProfile": "See the full profile",
+    "dataScience": {
+      "title": "Data Science & Machine Learning",
+      "text": "I build models and analytical solutions that turn complex information into predictions, classification and actionable insight.",
+      "tags": "Machine Learning · NLP · Predictive Analytics · Computer Vision"
+    },
+    "bi": {
+      "title": "Business Intelligence",
+      "text": "I design data models, KPIs and dashboards that turn operational information into clear decisions for teams and leadership.",
+      "tags": "Power BI · DAX · Data Modeling · KPIs · Storytelling"
+    },
+    "automation": {
+      "title": "Data Automation & Integration",
+      "text": "I automate data processes and integrate multiple sources to build pipelines that are faster, reproducible and reliable.",
+      "tags": "Python · SQL · ETL · APIs · Web Scraping · Data Quality"
+    },
+    "products": {
+      "title": "Data Products & AI",
+      "text": "I take analysis beyond the notebook through tools, applications and data products designed for real users.",
+      "tags": "Data Apps · AI · LLMs · Automation · Product Thinking"
+    }
+  },
+  "home": {
+    "projectsEyebrow": "// 02 — Projects",
+    "projectsTitle": "Case studies.",
+    "projectsDescription": "Data, automation and applied intelligence solutions that turn complex information into clear decisions.",
+    "viewAllProjects": "View all projects",
+    "journalEyebrow": "// 03 — Journal",
+    "journalTitle": "A more human side.",
+    "journalDescription": "Lifestyle, music, photography, travel and reflections. The personal side behind the technical work.",
+    "viewFullJournal": "View full Journal"
+  },
+  "about": {
+    "pageEyebrow": "About · Interactive CV",
+    "summaryLabel": "Professional summary",
+    "downloadCv": "Download CV (PDF)",
+    "locationLabel": "Location",
+    "emailLabel": "Email",
+    "languagesLabel": "Languages",
+    "intro": {
+      "p1": "I'm a Data Scientist and Business Intelligence professional with an M.Sc. in Data Science and over four years of experience working with analytics, Machine Learning, automation and data products.",
+      "p2": "My career started in engineering and analysis within the energy sector, where I discovered that what interested me most wasn't a specific industry, but using data to understand complex systems and make better decisions.",
+      "p3": "Since then my path has evolved toward Business Intelligence, Data Science and automation. I've worked with datasets of up to 12 million records, built classification and NLP models, developed executive and operational dashboards, automated processes with Python and SQL, and helped design data products and information systems.",
+      "p4": "My profile combines analytical thinking, business understanding and technical execution. I'm particularly interested in turning unstructured problems, scattered information and manual processes into solutions that are clear, measurable and scalable.",
+      "engineeringNote": "My background in Petroleum Engineering is still a core part of how I think: it gave me a quantitative, systemic foundation for solving complex problems — but today my career is centered on data, analytics and artificial intelligence."
+    },
+    "video": {
+      "eyebrow": "// Meet Nicolás",
+      "title": "Meet Nicolás",
+      "subtitle": "A quick introduction to who I am, how I think and the kind of problems I like to solve.",
+      "duration": "1–2 min",
+      "play": "Play video",
+      "comingSoon": "Video coming soon"
+    },
+    "experienceEyebrow": "// Track record",
+    "experienceTitle": "Professional experience",
+    "experienceDescription": "From natural gas markets to institutional data science and operational analytics.",
+    "current": "Current",
+    "skillsEyebrow": "// Capabilities",
+    "skillsTitle": "Technical skills & tools",
+    "skillsDescription": "Organized by domain, from raw data to decision.",
+    "toolsLabel": "Tools",
+    "specialtyEyebrow": "// Specialty",
+    "specialtyTitle": "What I focus on",
+    "specialties": [
+      "Data Science and Machine Learning applied to real problems",
+      "Business Intelligence and data modeling",
+      "Process and data pipeline automation",
+      "Data product design and applied AI"
+    ],
+    "howIWorkEyebrow": "// Method",
+    "howIWorkTitle": "How I work",
+    "howIWorkDescription": "A simple process that puts the decision — not the tool — at the center.",
+    "howIWork": [
+      { "step": "01", "title": "Understand the problem", "text": "Before touching data, I understand the operation, the stakeholders and the decision that needs to improve." },
+      { "step": "02", "title": "Structure the data", "text": "I integrate, clean and model information into reproducible, auditable, maintainable flows." },
+      { "step": "03", "title": "Build the solution", "text": "Models, dashboards or automations: whatever the problem needs, not whatever is trending." },
+      { "step": "04", "title": "Make it stick", "text": "A solution only matters if it gets adopted. I care about clarity, documentation and delivery." }
+    ],
+    "educationEyebrow": "// Education",
+    "educationTitle": "Education & recognition",
+    "formationLabel": "Education",
+    "certificationsLabel": "Certifications",
+    "achievementsLabel": "Recognition",
+    "projectLabel": "Project"
+  },
+  "services": {
+    "pageEyebrow": "NOKTA Studio",
+    "pageTitle": "Solutions, not templates.",
+    "pageDescription": "What I build when a problem needs data, automation or applied intelligence. Problem first, tool second.",
+    "benefitsLabel": "Benefits",
+    "deliverablesLabel": "Deliverables",
+    "ctaEyebrow": "Let's start",
+    "ctaTitle": "Tell me what you need to solve.",
+    "ctaText": "You don't need it all figured out. A couple of details are enough to scope it together.",
+    "ctaPrimary": "Request a proposal"
+  },
+  "projects": {
+    "pageEyebrow": "Projects · Case studies",
+    "pageTitle": "Projects.",
+    "pageDescription": "Data, automation and applied intelligence solutions built to turn complex information into clear decisions.",
+    "subtitle": "Every project combines analysis, design, engineering and visual communication to solve real problems.",
+    "featuredLabel": "Featured project",
+    "libraryEyebrow": "// Case library",
+    "libraryTitle": "All projects.",
+    "libraryDescription": "Cases documented end to end: context, problem, solution, process and impact.",
+    "viewCase": "View case",
+    "viewCaseStudy": "View case study",
+    "allProjects": "All projects",
+    "backToProjects": "All projects",
+    "gallery": "Visual gallery",
+    "toolsUsed": "Tools used",
+    "visualHighlightsLabel": "Visual highlights",
+    "projectSheet": "Project sheet",
+    "confidentialityNote": "This case documents the methodology and results in an anonymized way, respecting confidentiality agreements.",
+    "emptyCategory": "No projects in this category yet.",
+    "emptyCategorySub": "In progress · coming soon",
+    "domainLabel": "Domain",
+    "sections": {
+      "context": "Context",
+      "problem": "Problem",
+      "solution": "Solution",
+      "process": "Process",
+      "impact": "Impact"
+    },
+    "filters": { "all": "All" },
+    "categories": {
+      "Business Intelligence": "Business Intelligence",
+      "Automation": "Automation",
+      "Data Science": "Data Science",
+      "Data Engineering": "Data Engineering",
+      "Digital Product": "Digital Product"
+    },
+    "ctaEyebrow": "Facing a similar challenge?",
+    "ctaTitle": "Let's turn your data into decisions.",
+    "ctaText": "If you have scattered information, manual processes, or need visibility into your operation, let's talk.",
+    "detailCtaEyebrow": "Working on something similar?",
+    "detailCtaTitle": "Let's build something worth showing.",
+    "detailCtaText": "If you have data to organize, processes to automate, or an operation to make visible, let's talk."
+  },
+  "journal": {
+    "pageEyebrow": "Journal · Lifestyle",
+    "pageTitle": "Off the dashboard.",
+    "pageDescription": "A visual notebook with the more human side: what I listen to, see, explore and think about.",
+    "filterAll": "All",
+    "openImage": "Open ↗",
+    "viewImage": "View ↗",
+    "close": "Close ✕",
+    "imagePending": "Image coming soon",
+    "emptyCategory": "No entries in this category yet.",
+    "ctaEyebrow": "Let's connect?",
+    "ctaTitle": "Let's talk about data, engineering or life.",
+    "ctaText": "The Journal is an open invitation. If something resonated, write to me.",
+    "ctaPrimary": "Write to me",
+    "ctaSecondary": "See profile",
+    "categories": {
+      "Lifestyle": "Lifestyle",
+      "Música": "Music",
+      "Fotografía": "Photography",
+      "Viajes": "Travel",
+      "Entrenamiento": "Training",
+      "Reflexiones": "Reflections",
+      "Experiencias": "Experiences"
+    }
+  },
+  "contact": {
+    "pageEyebrow": "Contact",
+    "pageTitle": "Let's connect.",
+    "pageDescription": "A project, an idea or a collaboration in mind? Tell me what you're working on and I'll get back to you soon.",
+    "directLabel": "Direct",
+    "networksLabel": "Professional networks",
+    "responseNote": "I usually reply within 48 hours. If your message is about a project, include context, goal and rough timeline so I can give you a more useful answer.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send message",
+      "sending": "Sending…",
+      "success": "Thanks for reaching out! I'll get back to you as soon as possible.",
+      "error": "Something went wrong. Please try again.",
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Enter your email.",
+        "emailInvalid": "That email doesn't look valid.",
+        "subject": "Add a subject.",
+        "message": "Tell me how I can help.",
+        "messageShort": "That message is too short."
+      }
+    }
+  },
+  "lab": {
+    "pageEyebrow": "In progress",
+    "pageTitle": "NOKTA Lab",
+    "pageSubtitle": "Experiments in data, AI & intelligent systems.",
+    "pageDescription": "A space for prototypes and technical exploration beyond client projects: AI agents, applied LLMs, forecasting, computer vision and energy analytics.",
+    "soon": "Soon",
+    "ctaEyebrow": "Got an idea for the Lab?",
+    "ctaTitle": "If you have an experimental problem, let's talk.",
+    "ctaText": "I'm actively exploring RAG, AI agents and LLM applications. If you have a use case, tell me about it.",
+    "items": {
+      "rag": { "title": "RAG & Retrieval", "text": "Retrieval-augmented systems for answering questions over proprietary knowledge bases." },
+      "agents": { "title": "AI Agents", "text": "Autonomous agents that chain tools and data together to complete complex tasks." },
+      "llm": { "title": "LLM Applications", "text": "Practical applications of language models: automation, analysis and internal assistants." },
+      "nlp": { "title": "NLP", "text": "Classification, similarity and information extraction over unstructured text." },
+      "cv": { "title": "Computer Vision", "text": "Computer vision models applied to satellite and operational imagery." },
+      "forecasting": { "title": "Forecasting", "text": "Time series models to anticipate demand, production and operational variables." },
+      "recsys": { "title": "Recommendation Systems", "text": "Recommendation systems to prioritize content, products or actions." },
+      "energy": { "title": "Energy AI", "text": "AI models applied to the energy sector: prediction, optimization and advanced analysis." }
+    }
+  },
+  "footer": {
+    "role": "Data Scientist · BI Analyst · Data Product Builder",
+    "description": "Building data products, analytics and intelligent systems.",
+    "slogan": "Presence · Depth · Precision",
+    "navLabel": "Navigation",
+    "connectLabel": "Connect",
+    "builtWith": "Designed and built with Next.js",
+    "soon": "· soon"
+  },
+  "cta": {
+    "default": {
+      "eyebrow": "Next step",
+      "title": "Let's build something worth showing",
+      "text": "If you have data to organize, processes to automate, or an idea to bring to the web, let's talk.",
+      "primary": "Start a conversation",
+      "secondary": "See services"
+    },
+    "about": {
+      "eyebrow": "Let's work together",
+      "title": "A data challenge or a project in mind?",
+      "text": "If the above fits what you need, let's talk about how I can help."
+    }
+  },
+  "seo": {
+    "siteName": "NOKTA Project",
+    "titleTemplate": "%s · NOKTA Project",
+    "defaultTitle": "Nicolás Castaño | Data Scientist & Business Intelligence",
+    "defaultDescription": "Data Scientist and Business Intelligence professional specialized in Machine Learning, Power BI, data automation and data products.",
+    "keywords": ["Nicolás Castaño", "Data Scientist", "Business Intelligence", "Power BI", "Python", "Machine Learning", "Data Analytics", "Data Automation", "Data Products", "NOKTA Project"],
+    "home": { "title": "Data Scientist & Business Intelligence", "description": "Data Scientist and Business Intelligence professional specialized in Machine Learning, Power BI, data automation and data products." },
+    "about": { "title": "About", "description": "Nicolás Castaño's professional profile: experience, education, skills and way of working in Data Science, BI and automation." },
+    "projects": { "title": "Projects", "description": "Case studies in Data Science, Business Intelligence, automation and applied intelligence." },
+    "services": { "title": "Services · NOKTA Studio", "description": "NOKTA Studio: Business Intelligence, Data Science, data automation and applied AI products." },
+    "journal": { "title": "Journal", "description": "The personal side of NOKTA: lifestyle, music, photography, travel, training, reflections and experiences." },
+    "contact": { "title": "Contact", "description": "Connect with Nicolás Castaño to talk about Data Science, BI, automation or data products." },
+    "lab": { "title": "NOKTA Lab", "description": "Experiments in data, AI and intelligent systems: RAG, AI agents, LLMs, forecasting and more." }
+  }
+}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { stagger, fadeUp, viewportOnce } from "@/lib/motion";
 
 export default function ProjectGallery({
@@ -12,6 +13,7 @@ export default function ProjectGallery({
   images: string[];
   title: string;
 }) {
+  const t = useTranslations("projects");
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   if (!images.length) return null;
@@ -29,7 +31,7 @@ export default function ProjectGallery({
         >
           <span className="h-px flex-1 bg-steel/40" />
           <span className="font-mono text-[10px] uppercase tracking-widest text-mist">
-            Galería visual
+            {t("gallery")}
           </span>
           <span className="h-px flex-1 bg-steel/40" />
         </motion.div>
@@ -69,7 +71,7 @@ export default function ProjectGallery({
               {/* Hover hint */}
               <div className="pointer-events-none absolute inset-0 flex items-end justify-end p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <span className="rounded-full bg-[#0D0D0D]/70 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-bone/80 backdrop-blur">
-                  Ver ↗
+                  {t("viewImage")}
                 </span>
               </div>
             </motion.div>
@@ -107,7 +109,7 @@ export default function ProjectGallery({
                 onClick={() => setLightbox(null)}
                 className="rounded-full border border-steel/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-mist transition-colors hover:border-amber/50 hover:text-bone"
               >
-                Cerrar ✕
+                {t("close")}
               </button>
             </motion.div>
           </motion.div>

@@ -2,11 +2,13 @@
 
 /**
  * Hero — Apertura cinematográfica NOKTA.
- * Panel derecho rediseñado: capacidades técnicas con barras de señal animadas.
+ * Panel derecho: capacidades técnicas con barras de señal animadas.
  */
-import Link from "next/link";
+import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
-import { profile } from "@/data/profile";
+import { Link } from "@/i18n/navigation";
+import { getData } from "@/data";
+import type { Locale } from "@/i18n/routing";
 import { fadeUp, stagger } from "@/lib/motion";
 
 /* Capacidades mostradas en el panel derecho */
@@ -21,6 +23,10 @@ const CAPABILITIES = [
 const TOOLS = ["Flask", "Streamlit", "pandas", "scikit-learn", "Git", "Power Query"];
 
 export default function Hero() {
+  const t = useTranslations("hero");
+  const locale = useLocale() as Locale;
+  const { profile } = getData(locale);
+
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-24">
       <div className="shell grid w-full gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
@@ -38,7 +44,7 @@ export default function Hero() {
             className="eyebrow inline-flex items-center gap-2"
           >
             <span className="h-px w-8 bg-amber/60" />
-            Portafolio digital · {profile.location}
+            {t("eyebrow")}
           </motion.span>
 
           {/* Título principal */}
@@ -51,12 +57,12 @@ export default function Hero() {
             <span className="block font-extrabold text-bone/90">Project</span>
           </motion.h1>
 
-          {/* Autor */}
+          {/* Autor + rol */}
           <motion.p
             variants={fadeUp}
             className="mt-4 font-mono text-sm uppercase tracking-widest2 text-mist"
           >
-            by {profile.owner}
+            by {profile.owner} — {t("roleLine")}
           </motion.p>
 
           {/* Descripción profesional */}
@@ -64,46 +70,38 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-5 max-w-lg text-base leading-relaxed text-bone/65 sm:text-[1.05rem]"
           >
-            Portafolio de ingeniería, datos, automatización y pensamiento visual.
-            Ingeniería de petróleos traducida al lenguaje de los datos.
+            {t("description")}
           </motion.p>
-
-          {/* Roles */}
-          <motion.ul
+          <motion.p
             variants={fadeUp}
-            className="mt-7 flex flex-wrap gap-x-4 gap-y-2"
+            className="mt-3 max-w-lg text-sm leading-relaxed text-mist/70"
           >
-            {profile.roles.map((role, i) => (
-              <li key={role} className="flex items-center gap-3 text-sm text-mist">
-                {i > 0 && <span className="h-1 w-1 rounded-full bg-amber/50" />}
-                <span>{role}</span>
-              </li>
-            ))}
-          </motion.ul>
+            {t("subtext")}
+          </motion.p>
 
           {/* CTAs */}
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-3">
             {/* Botón primario — naranja NOKTA */}
             <Link
-              href="/sobre-mi"
+              href="/proyectos"
               className="group relative overflow-hidden rounded-full bg-amber px-7 py-3 text-sm font-semibold text-[#0D0D0D] transition-transform hover:-translate-y-0.5 hover:shadow-[0_6px_24px_rgba(255,77,45,0.4)]"
             >
-              Ver perfil
+              {t("ctaPrimary")}
               <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span>
             </Link>
 
             <Link
-              href="/servicios"
+              href="/sobre-mi"
               className="rounded-full border border-steel px-7 py-3 text-sm font-semibold text-bone transition-colors hover:border-petrol hover:bg-petrol-deep/20"
             >
-              Servicios
+              {t("ctaSecondary")}
             </Link>
 
             <Link
               href="/contacto"
               className="rounded-full px-7 py-3 text-sm font-semibold text-mist transition-colors hover:text-bone"
             >
-              Contacto
+              {t("ctaTertiary")}
             </Link>
           </motion.div>
 
@@ -112,7 +110,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-8 font-mono text-[10px] uppercase tracking-[0.3em] text-amber/50"
           >
-            Presencia · Profundidad · Precisión
+            {t("slogan")}
           </motion.p>
         </motion.div>
 
@@ -132,7 +130,7 @@ export default function Hero() {
             {/* Header del panel */}
             <div className="mb-7 flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-widest text-slate">
-                {"// Capacidades técnicas"}
+                {t("capabilitiesLabel")}
               </span>
               <span className="font-mono text-[10px] text-amber">v.2026</span>
             </div>
@@ -171,7 +169,7 @@ export default function Hero() {
             {/* Pills de herramientas adicionales */}
             <div>
               <p className="mb-3 font-mono text-[9px] uppercase tracking-widest text-slate">
-                + Herramientas
+                {t("toolsLabel")}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {TOOLS.map((tool) => (
@@ -201,7 +199,7 @@ export default function Hero() {
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
       >
         <span className="font-mono text-[10px] uppercase tracking-widest text-slate">
-          Descender
+          {t("scroll")}
         </span>
         <span className="h-10 w-px bg-gradient-to-b from-amber/40 to-transparent" />
       </motion.div>

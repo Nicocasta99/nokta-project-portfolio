@@ -6,11 +6,15 @@
  * al entrar en el viewport. Datos: services.ts
  */
 import { motion } from "framer-motion";
+import { useLocale } from "next-intl";
 import ServiceCard from "@/components/ServiceCard";
-import { services } from "@/data/services";
+import { getData } from "@/data";
+import type { Locale } from "@/i18n/routing";
 import { stagger, viewportOnce } from "@/lib/motion";
 
 export default function ServicesGrid() {
+  const { services } = getData(useLocale() as Locale);
+
   return (
     <motion.div
       variants={stagger}

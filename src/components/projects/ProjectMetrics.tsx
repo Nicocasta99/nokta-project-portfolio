@@ -1,17 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { ProjectMetric } from "@/data/projects";
+import { useTranslations } from "next-intl";
+import type { ProjectMetric } from "@/data";
 import { stagger, fadeUp, viewportOnce } from "@/lib/motion";
 
 export default function ProjectMetrics({ metrics }: { metrics: ProjectMetric[] }) {
+  const t = useTranslations("projects");
   return (
     <section className="shell py-10">
       {/* Divider */}
       <div className="mb-8 flex items-center gap-3">
         <span className="h-px flex-1 bg-steel/40" />
         <span className="font-mono text-[10px] uppercase tracking-widest text-slate">
-          Ficha del proyecto
+          {t("projectSheet")}
         </span>
         <span className="h-px flex-1 bg-steel/40" />
       </div>

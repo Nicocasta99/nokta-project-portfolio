@@ -6,10 +6,15 @@
  * empresa, periodo, descripción, logros y herramientas. Datos: experiences.ts
  */
 import { motion } from "framer-motion";
-import { experiences } from "@/data/experiences";
+import { useLocale, useTranslations } from "next-intl";
+import { getData } from "@/data";
+import type { Locale } from "@/i18n/routing";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
 export default function ExperienceTimeline() {
+  const t = useTranslations("about");
+  const { experiences } = getData(useLocale() as Locale);
+
   return (
     <div className="relative">
       {/* Línea vertical de la "sonda" */}
@@ -49,7 +54,7 @@ export default function ExperienceTimeline() {
                 <span className="flex items-center gap-2 font-mono text-xs text-slate">
                   {exp.current && (
                     <span className="rounded-full border border-petrol/50 bg-petrol-deep/30 px-2 py-0.5 text-[10px] uppercase text-petrol-glow">
-                      Actual
+                      {t("current")}
                     </span>
                   )}
                   {exp.period}

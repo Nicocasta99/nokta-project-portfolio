@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
-import type { Project } from "@/data/projects";
+import { useTranslations } from "next-intl";
+import type { Project } from "@/data";
 import { fadeUp, stagger } from "@/lib/motion";
 
 export default function ProjectDetailHero({ project }: { project: Project }) {
+  const t = useTranslations("projects");
   return (
     <header className="relative">
       {/* ── Cover image ──────────────────────────────────── */}
@@ -38,7 +40,7 @@ export default function ProjectDetailHero({ project }: { project: Project }) {
               href="/proyectos"
               className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-mist/70 transition-colors hover:text-bone"
             >
-              <span>←</span> Todos los proyectos
+              <span>←</span> {t("backToProjects")}
             </Link>
           </motion.div>
 
@@ -47,6 +49,11 @@ export default function ProjectDetailHero({ project }: { project: Project }) {
             <span className="rounded-full border border-petrol/40 bg-[#0D0D0D]/80 px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider text-petrol-glow backdrop-blur">
               {project.category}
             </span>
+            {project.domainTag && (
+              <span className="rounded-full border border-steel/50 bg-[#0D0D0D]/80 px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider text-mist/70 backdrop-blur">
+                {t("domainLabel")}: {project.domainTag}
+              </span>
+            )}
             <span className="font-mono text-[10px] text-slate">{project.year}</span>
             <span className="rounded-full border border-steel/50 bg-[#0D0D0D]/80 px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider text-mist/80 backdrop-blur">
               {project.status}

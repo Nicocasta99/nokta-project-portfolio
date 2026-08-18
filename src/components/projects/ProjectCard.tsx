@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
-import type { Project } from "@/data/projects";
+import { useTranslations } from "next-intl";
+import type { Project } from "@/data";
 import { fadeUp, cn } from "@/lib/motion";
 
 export default function ProjectCard({
@@ -13,6 +14,7 @@ export default function ProjectCard({
   project: Project;
   className?: string;
 }) {
+  const t = useTranslations("projects");
   return (
     <motion.article
       variants={fadeUp}
@@ -44,10 +46,15 @@ export default function ProjectCard({
       {/* Content */}
       <div className="flex flex-1 flex-col gap-3 p-5">
         {/* Category + year */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <span className="rounded-full border border-petrol/35 bg-[#0D0D0D]/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-petrol-glow">
             {project.category}
           </span>
+          {project.domainTag && (
+            <span className="rounded-full border border-steel/50 bg-[#0D0D0D]/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-mist/70">
+              {project.domainTag}
+            </span>
+          )}
           <span className="font-mono text-[10px] text-slate">{project.year}</span>
         </div>
 
@@ -85,7 +92,7 @@ export default function ProjectCard({
             href={`/proyectos/${project.slug}`}
             className="group/btn flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-petrol-glow transition-colors hover:text-bone"
           >
-            Ver caso
+            {t("viewCase")}
             <span className="inline-block transition-transform duration-300 group-hover/btn:translate-x-1">
               →
             </span>
