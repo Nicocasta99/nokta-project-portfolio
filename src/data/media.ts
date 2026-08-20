@@ -8,7 +8,7 @@
  *   "https://youtu.be/XXXXXXXXXXX"
  *   "https://vimeo.com/XXXXXXXXX"
  */
-export const INTRO_VIDEO_URL = "";
+export const INTRO_VIDEO_URL = "https://www.youtube.com/watch?v=3Yrw16brjgY";
 
 /** Thumbnail opcional. Si se deja vacío y el video es de YouTube, se usa el thumbnail automático de YouTube. */
 export const INTRO_VIDEO_THUMBNAIL = "";
